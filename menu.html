@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Fork - Menu</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #666666;
+            background-color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2D5016;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #2D5016;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #2D5016;
+        }
+
+        .book-btn {
+            background-color: #090300;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .book-btn:hover {
+            background-color: #e55a2b;
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background-color: #2D5016;
+            margin: 2px 0;
+            transition: 0.3s;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2D5016;
+            margin-bottom: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        /* Sidebar Categories */
+        .menu-categories {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .menu-categories h3 {
+            color: #2D5016;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-list a {
+            text-decoration: none;
+            color: #666666;
+            padding: 0.5rem 0;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .category-list a:hover,
+        .category-list a.active {
+            color: #080402;
+            font-weight: 500;
+        }
+
+        /* Menu Items Grid */
+        .menu-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .menu-section {
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .section-title {
+            color: #2D5016;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #2D5016;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-item {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            color: #2D5016;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .item-price {
+            color: #0c0b0b;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .item-description {
+            color: #666666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .star-rating {
+            color: #2D5016;
+            font-size: 0.9rem;
+        }
+
+        .popular-badge {
+            background-color: #040c01;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 200px 1fr;
+                gap: 2rem;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .menu-categories {
+                order: -1;
+                margin-bottom: 2rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .menu-item {
+                padding: 1rem;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-price {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Green Fork</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <a href="#book" class="book-btn">Book a Table</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">Our Menu</h1>
+        
+        <!-- Sidebar Categories -->
+        <aside class="menu-categories">
+            <h3>Menu Categories</h3>
+            <ul class="category-list">
+                <li><a href="#appetizers" class="active">Appetizers</a></li>
+                <li><a href="#main-courses">Main Courses</a></li>
+                <li><a href="#desserts">Desserts</a></li>
+                <li><a href="#beverages">Beverages</a></li>
+                <li><a href="#daily-special">Daily Special</a></li>
+                <li><a href="#kids-menu">Kids Menu</a></li>
+            </ul>
+        </aside>
+
+        <!-- Menu Items -->
+        <div class="menu-content">
+            <!-- Appetizers -->
+            <section class="menu-section" id="appetizers">
+                <h2 class="section-title">Appetizers</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                  <div class="item-header">
+                    <h3 class="item-name">Crispy Calamari</h3>
+                    <span class="item-price">$12.99</span>
+                      </div>
+                     <p class="item-description">Golden-fried squid rings served with marinara sauce and lemon wedges.</p>
+                     <div class="item-footer">
+                     <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Spinach & Artichoke Dip</h3>
+                            <span class="item-price">$9.99</span>
+                        </div>
+                        <p class="item-description">Creamy blend of spinach and artichokes served with crispy tortilla chips.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Buffalo Wings</h3>
+                            <span class="item-price">$11.99</span>
+                        </div>
+                        <p class="item-description">Spicy chicken wings served with celery sticks and blue cheese dressing.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Cheese Platter</h3>
+                            <span class="item-price">$14.99</span>
+                        </div>
+                        <p class="item-description">Selection of artisanal cheeses with crackers and seasonal fruits.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                            <span class="popular-badge">Popular</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Courses -->
+            <section class="menu-section" id="main-courses">
+                <h2 class="section-title">Main Courses</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                   <div class="item-header">
+                   <h3 class="item-name">Grilled Salmon</h3>
+                   <span class="item-price">$24.99</span>
+                       </div>
+                        <p class="item-description">Fresh Atlantic salmon with lemon herb butter and seasonal vegetables.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                            <span class="popular-badge">Popular</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Ribeye Steak</h3>
+                            <span class="item-price">$38.99</span>
+                        </div>
+                        <p class="item-description">Premium ribeye cooked to perfection with garlic mashed potatoes.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Vegetable Pasta</h3>
+                            <span class="item-price">$16.99</span>
+                        </div>
+                        <p class="item-description">Fresh pasta with seasonal vegetables in a light cream sauce.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Chicken Parmesan</h3>
+                            <span class="item-price">$19.99</span>
+                        </div>
+                        <p class="item-description">Breaded chicken breast with marinara sauce and melted mozzarella.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desserts -->
+            <section class="menu-section" id="desserts">
+                <h2 class="section-title">Desserts</h2>
+                <div class="menu-items">
+             <div class="menu-item">
+             <div class="item-header">
+              <h3 class="item-name">Chocolate Cake</h3>
+              <span class="item-price">$7.99</span>
+              </div>
+              <p class="item-description">Rich chocolate cake with layers of creamy chocolate ganache.</p>
+              <div class="item-footer">
+              <div class="star-rating">★★★★★</div>
+                <span class="popular-badge">Popular</span>
+             </div>
+              </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Tiramisu</h3>
+                            <span class="item-price">$8.99</span>
+                        </div>
+                        <p class="item-description">Classic Italian dessert with coffee-soaked ladyfingers and mascarpone.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beverages -->
+            <section class="menu-section" id="beverages">
+                <h2 class="section-title">Beverages</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Fresh Lemonade</h3>
+                            <span class="item-price">$3.99</span>
+                        </div>
+                        <p class="item-description">House-made lemonade with fresh lemons and mint.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Craft Beer</h3>
+                            <span class="item-price">$4.99</span>
+                        </div>
+                        <p class="item-description">Selection of local craft beers on tap and in bottles.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Special -->
+            <section class="menu-section" id="daily-special">
+                <h2 class="section-title">Daily Special</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Pan-Seared Duck</h3>
+                            <span class="item-price">$26.99</span>
+                        </div>
+                        <p class="item-description">Pan-seared duck breast with orange glaze, wild rice, and roasted root vegetables.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★★</div>
+                            <span class="popular-badge">Popular</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kids Menu -->
+            <section class="menu-section" id="kids-menu">
+                <h2 class="section-title">Kids Menu</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Chicken Tenders</h3>
+                            <span class="item-price">$8.99</span>
+                        </div>
+                        <p class="item-description">Crispy chicken tenders with fries and honey mustard dipping sauce.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h3 class="item-name">Mac & Cheese</h3>
+                            <span class="item-price">$6.99</span>
+                        </div>
+                        <p class="item-description">Creamy macaroni and cheese with a side of steamed broccoli.</p>
+                        <div class="item-footer">
+                            <div class="star-rating">★★★★☆</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background-color: #000000; color: #FFFFFF;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Green Fork</h5>
+                    <p class="text-light-gray">Fresh, organic, and sustainable dining experience in the heart of the city.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light-gray">Home</a></li>
+                        <li><a href="menu.html" class="text-light-gray">Menu</a></li>
+                        <li><a href="about.html" class="text-light-gray">About</a></li>
+                        <li><a href="contact.html" class="text-light-gray">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <p class="text-light-gray"><span style="color: #666666;"></span> (555) 123-4522</p>
+                    <p class="text-light-gray"><span style="color: #666666;"></span> <a href="mailto:contact@GreenFork.com" style="color: #666666; text-decoration: none;">contact@GreenFork.com</a></p>
+                    <p class="text-light-gray"><span style="color: #666666;"></span> 123 Plantain Ave, Veggie-Ville, 90210</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Follow Us</h5>
+                    <p class="text-light-gray"><a href="#" class="text-light-gray me-2">Facebook</a><a href="#" class="text-light-gray me-2">Instagram</a><a href="#" class="text-light-gray">Twitter</a></p>
+                </div>
+            <p class="text-light-gray text-center mt-4">© 2025 Green Fork. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for category links
+        document.querySelectorAll('.category-list a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active link
+                    document.querySelectorAll('.category-list a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            console.log('Mobile menu toggled');
+        });
+    </script>
+</body>
+</html>

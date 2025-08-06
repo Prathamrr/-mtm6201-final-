@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Fork - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Animate.css -->
+    <link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="visually-hidden-focusable">Skip to main content</a>
+
+   <!-- Navbar -->
+<header>
+    <nav class="navbar navbar-expand-lg" style="background-color: #e6eee6;">
+        <div class="container">
+            <a class="navbar-brand text-white" href="index.html">Green Fork</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+           <ul class="navbar-nav">
+             <li class="nav-item">
+            <a class="nav-link text-white" href="index.html">Home</a>
+            </li>
+             <li class="nav-item">
+              <a class="nav-link text-white" href="menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+              <a class="nav-link text-white" href="about.html">About</a>
+                  </li>
+                  <li class="nav-item">
+                  <a class="nav-link text-white" href="contact.html">Contact</a>
+                 </li>
+                </ul>
+            </div>
+            <div class="d-none d-lg-block ms-auto">
+                <a class="btn btn-warning text-white" href="#book-table" data-bs-toggle="modal" data-bs-target="#bookTableModal">Book a Table</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+    <!-- Main Content -->
+    <main id="main-content" class="container mx-auto" style="max-width: 1400px;">
+        <section class="hero-section py-5 text-white" style="background: linear-gradient(rgba(231, 234, 229, 0.7), rgba(5, 9, 1, 0.7));">
+            <div class="container">
+          <div class="row align-items-center flex-column flex-md-row">
+            <div class="col-12 col-md-6 text-center text-md-start">
+             <h1 class="display-3 animate__animated animate__fadeInDown">Fresh, Modern, Plant-Based Cuisine</h1>
+             <p class="lead mb-4 animate__animated animate__fadeInUp">Experience the finest plant-based dining with locally sourced ingredients and innovative flavors.</p>
+             <div class="d-flex flex-column flex-md-row justify-content-center justify-content-md-start gap-3">
+             <a href="menu.html" class="btn btn-warning btn-lg animate__animated animate__fadeIn">View Menu</a>
+             <a href="#book-table" class="btn btn-warning btn-lg animate__animated animate__fadeIn" data-bs-toggle="modal" data-bs-target="#bookTableModal">Book a Table</a>
+             </div>
+             </div>
+             <div class="col-12 col-md-6">
+             <picture>
+             <source media="(min-width: 768px)" srcset="images/A cozy dining atmosphere.jpg 2x, images/A cozy dining atmosphere.jpg 1x" sizes="50vw">
+             <source media="(max-width: 767px)" srcset="images/A cozy dining atmosphere.jpg 1x" sizes="100vw">
+              <img src="images/A cozy dining atmosphere.jpg" alt="Restaurant Interior" class="img-fluid w-100" style="object-fit: cover; height: 400px;" loading="lazy">
+             </picture>
+                  </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5 animate__animated animate__fadeIn" style="color: #2b7221;">Our Philosophy</h2>
+                <div class="row justify-content-center">
+              <div class="col-12 col-md-4 text-center mb-3">
+               <picture>
+               <source media="(min-width: 768px)" srcset="images/pratham.jpg 2x, images/pratham.jpg 1x" sizes="100vw">
+               <source media="(max-width: 767px)" srcset="images/pratham.jpg 1x" sizes="100vw">
+               <img src="images/pratham.jpg" alt="Philosophy" class="rounded-circle" style="width: 200px; height: 200px; object-fit: cover; border: 4px solid #FF6B35;" loading="lazy">
+                 </picture>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <p style="text-align: center; color: #666666;">At Green Fork, we believe that exceptional cuisine starts with exceptional ingredients. We partner with local farms and sustainable suppliers to bring you the freshest, most flavorful plant-based dishes. Our commitment to environmental responsibility extends beyond our menu to every aspect of our operations, from compostable packaging to renewable energy sources. We're not just serving food, we're cultivating a movement toward a more sustainable and delicious future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Dishes Section -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 animate__animated animate__fadeIn" style="color: #2D5016;">Popular Dishes</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                <div class="card h-100">
+                 <picture>
+                 <source media="(min-width: 1024px)" srcset="images/Rainbow Quinoa Bowl 2x, images/Rainbow Quinoa Bowl 1x" sizes="33vw">
+                 <source media="(min-width: 768px)" srcset="images/Rainbow Quinoa Bowl 1x" sizes="50vw">
+                 <source media="(max-width: 767px)" srcset="images/Rainbow Quinoa Bowl 1x" sizes="100vw">
+                  <img src="images/Rainbow Quinoa Bowl" class="card-img-top" alt="Rainbow Quinoa Bowl" loading="lazy">
+                  </picture>
+                   <div class="card-body text-center">
+                     <h3 class="card-title" style="color: #2D5016;">Rainbow Quinoa Bowl</h3>
+                     <p class="card-text" style="color: #666666;">Colorful mix of quinoa, roasted vegetables, avocado, and tahini dressing</p>
+                    <p class="card-text fw-bold" style="color: #FF6B35;">$16</p>
+                     </div>
+                     </div>
+                    </div>
+             <div class="col">
+              <div class="card h-100">
+             <picture>
+             <source media="(min-width: 1024px)" srcset="images/Wild Mushroom Risotto 2x, images/Wild Mushroom Risotto 1x" sizes="33vw">
+            <source media="(min-width: 768px)" srcset="images/Wild Mushroom Risotto 1x" sizes="50vw">
+            <source media="(max-width: 767px)" srcset="images/Wild Mushroom Risotto 1x" sizes="100vw">
+            <img src="images/Wild Mushroom Risotto" class="card-img-top" alt="Wild Mushroom Risotto" loading="lazy">
+            </picture>
+               <div class="card-body text-center">
+               <h3 class="card-title" style="color: #2D5016;">Wild Mushroom Risotto</h3>
+               <p class="card-text" style="color: #666666;">Creamy arborio with seasonal mushrooms and truffle oil</p>
+               <p class="card-text fw-bold" style="color: #FF6B35;">$22</p>
+                 </div>
+               </div>
+                    </div>
+                    <div class="col">
+                  <div class="card h-100">
+                   <picture>
+                   <source media="(min-width: 1024px)" srcset="images/Green Garden Burger.jpg 2x, images/Green Garden Burger.jpg 1x" sizes="33vw">
+                     <source media="(min-width: 768px)" srcset="images/Green Garden Burger.jpg 1x" sizes="50vw">
+                     <source media="(max-width: 767px)" srcset="images/Green Garden Burger.jpg 1x" sizes="100vw">
+                     <img src="images/Green Garden Burger.jpg" class="card-img-top" alt="Green Garden Burger" loading="lazy">
+                      </picture>
+                     <div class="card-body text-center">
+                     <h3 class="card-title" style="color: #2D5016;">Green Garden Burger</h3>
+                         <p class="card-text" style="color: #666666;">House-made patty with fresh greens, tomato, and herb aioli</p>
+                         <p class="card-text fw-bold" style="color: #FF6B35;">$18</p>
+                         </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+             <h2 class="text-center mb-5 animate__animated animate__fadeIn" style="color: #2D5016;">What Our Customers Say</h2>
+             <div class="row justify-content-center">
+              <div class="col-md-8">
+                 <div class="card h-100">
+                  <div class="card-body text-center">
+                  <p class="card-text" style="color: #666666;">At Green Fork, we believe that exceptional cuisine starts with exceptional ingredients. We partner with local farms and sustainable suppliers to bring you the freshest, most flavorful plant-based dishes. Our commitment to environmental responsibility extends beyond our menu to every aspect of our operations, from compostable packaging to renewable energy sources. We're not just serving food, we're cultivating a movement toward a more sustainable and delicious future.</p>
+                  <div class="star-rating mt-3" style="color: #FF6B35;">★★★★★</div>
+                  </div>
+                  </div>
+                  </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Call-to-Action Above Footer (Homepage Only) -->
+    <section class="cta-banner py-5" style="background-color: #000000;">
+        <div class="container text-center">
+            <h2 class="text-white mb-2">Ready to Join Us?</h2>
+            <p class="text-light-gray mb-3">Experience exceptional plant-based cuisine in a warm, welcoming atmosphere</p>
+            <a href="#book-table" class="btn btn-light btn-lg animate__animated animate__fadeIn" data-bs-toggle="modal" data-bs-target="#bookTableModal">Book a Table</a>
+        </div>
+    </section>
+
+    <!-- Footer (Standard on All Pages) -->
+    <footer class="py-5" style="background-color: #000000; color: #FFFFFF;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 style="color: #FFFFFF;">Green Fork</h5>
+                    <p class="text-light-gray">Fresh, organic, and sustainable dining experience in the heart of the city.</p>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                  <h5 style="color: #FFFFFF;">Quick Links</h5>
+                  <ul class="list-unstyled">
+                  <li><a href="index.html" class="text-light-gray">Home</a></li>
+                  <li><a href="menu.html" class="text-light-gray">Menu</a></li>
+                  <li><a href="about.html" class="text-light-gray">About</a></li>
+                  <li><a href="contact.html" class="text-light-gray">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 style="color: #FFFFFF;">Contact</h5>
+                    <p class="text-light-gray">(555) 123-4522</p>
+                    <p class="text-light-gray">contact@greenfork.com</p>
+                    <p class="text-light-gray">123 Plantation Ave</p>
+                    <p class="text-light-gray">Veggie-Ville, 90210</p>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 style="color: #FFFFFF;">Follow Us</h5>
+                    <p class="text-light-gray"><a href="#" class="text-light-gray me-2">Facebook</a><a href="#" class="text-light-gray me-2">Instagram</a><a href="#" class="text-light-gray">Twitter</a></p>
+                </div>
+            </div>
+            <p class="text-light-gray text-center mt-4">© 2025 Green Fork. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Book a Table Modal -->
+    <div class="modal fade" id="bookTableModal" tabindex="-1" aria-labelledby="bookTableModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+     <div class="modal-content">
+      <div class="modal-header" style="background-color: #2D5016;">
+      <h5 class="modal-title text-white" id="bookTableModalLabel">Book a Table</h5>
+       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+             <div class="modal-body">
+              <form>
+               <div class="mb-3">
+               <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" required>
+                 </div>
+                  <div class="mb-3">
+                      <label for="email" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="email" required>
+                  </div>
+                     <div class="mb-3">
+                      <label for="date" class="form-label">Date</label>
+                      <input type="date" class="form-control" id="date" required>
+                     </div>
+                     <div class="mb-3">
+                      <label for="time" class="form-label">Time</label>
+                      <input type="time" class="form-control" id="time" required>
+                    </div>
+                     <div class="mb-3">
+                      <label for="guests" class="form-label">Number of Guests</label>
+                      <input type="number" class="form-control" id="guests" min="1" required>
+                     </div>
+                     <button type="submit" class="btn btn-warning">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
